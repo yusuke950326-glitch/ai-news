@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIニュース朝刊</title>
+<meta name="claude:search" content="AIツールの最新ニュースを毎朝まとめた、縦に読むシンプルなニュースページです。動画生成、画像生成、音楽・音声、AIモデルのジャンルで絞り込み、各項目の3行要約から元記事やYouTube動画へ移動できます。ニュースダイジェストや朝刊のような一覧です。">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<meta name="apple-mobile-web-app-title" content="AIニュース">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#b0180e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#151515,#ececec);--sub:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e6e6e6,#2a2a2a);--chip:light-dark(#f2f2f2,#1f1f1f);--acc:light-dark(#d6290f,#ff6a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+main{max-width:680px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 48px}
+h1{font-size:30px;line-height:1.1;margin:0 0 6px}
+.date{color:var(--sub);margin:0 0 18px}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;position:sticky;top:0;background:var(--bg);padding-top:8px;z-index:1}
+nav button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:20px;background:var(--chip);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+article{padding:18px 0;border-bottom:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--sub);margin-bottom:4px}
+.tag{font-weight:700;color:var(--ink)}
+.vid{font-weight:700;color:var(--acc)}
+h2{font-size:18px;line-height:1.4;margin:0 0 8px}
+h2 a{color:inherit;text-decoration:none}
+ul{margin:0 0 10px;padding-left:1.2em}
+li{margin:2px 0}
+.src{font-size:14px}
+.src a{color:var(--acc)}
+.play{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;margin:4px 0 10px;border:0;border-radius:12px;background:#111 center/cover no-repeat;color:#fff;font:inherit;font-size:15px;cursor:pointer;overflow:hidden}
+.play span{display:flex;align-items:center;justify-content:center;width:68px;height:48px;border-radius:12px;background:#e62117;font-size:22px;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+.play:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.frame{width:100%;aspect-ratio:16/9;margin:4px 0 10px;border:0;border-radius:12px;display:block;background:#000}
+footer{color:var(--sub);font-size:13px;margin-top:24px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+</style>
+</head>
+<body>
+<main>
+<h1>AIニュース朝刊</h1>
+<p class="date" id="date">2026年12月15日（火）</p>
+<nav id="nav" aria-label="ジャンル"></nav>
+<div id="list"></div>
+<footer id="foot">動画の要約はタイトルと説明をもとにしています。毎朝7時ごろ更新。
+</footer>
+</main>
+<script id="data" type="application/json">
+{"date":"2026年12月15日（火）","items":[
+{"g":"動画生成","t":"Kling 4.5 Preview公開、1回で最大45秒の動画","s":["Klingの新モデル。1回の生成で3〜45秒の動画を作れる（4.0は最大30秒）。","音楽・声・口パク付きのセリフも同時に生成し、18以上の言語に対応。","480pの安い下書きモードで動きやカメラを確認してから1080pで本番生成できる。"],"u":"https://www.archyde.com/kling-ai-launches-4-5-preview-with-45-second-video-generation/","src":"Archyde","d":"12月14日"},
+{"g":"動画生成","t":"Alibaba「HappyWan」、音付き45秒動画を一発生成","s":["映像とセリフ・音楽・効果音をまとめて生成する動画モデル。","画像・動画・音声の参照素材を最大70点まで使い、人物や雰囲気をそろえられる。","falなどの提携サービスで、生成・編集・延長がAPIからも使える。"],"u":"https://technode.com/2026/12/08/alibaba-launches-happywan-video-model-with-45-second-generation-and-70-reference-inputs/","src":"TechNode","d":"12月8日"},
+{"g":"動画生成","t":"FLUX 3.1 Video、複数の参照素材から音付き動画","s":["Black Forest Labsの参照型動画モデル。画像・動画・音声を組み合わせて指示できる。","人物や商品の見た目をショット間で保ちやすいのが特長。","BFLのAPIとFLUX Studioで利用可能。短いショットでは参照1〜3点が推奨。"],"u":"https://bfl.ai/blog/flux-3-1-video","src":"Black Forest Labs","d":"12月9日"},
+{"g":"画像生成","t":"Nano Banana 3登場、物体単位の編集と透過背景","s":["Geminiの画像モデルの新版。構図を保ったまま特定の物だけを直す・消すことができる。","透過背景の画像、レイヤー分割、@で呼び出すカスタムスタイルに対応。","18歳以上の全Geminiユーザーが利用可。1回の生成は最大4枚、Pro/Ultraは10枚。"],"u":"https://blog.google/intl/ja-jp/company-news/technology/nano-banana-3-gemini-app/","src":"Google 公式ブログ","d":"12月8日"},
+{"g":"画像生成","t":"Midjourney V9が標準モデルに","s":["Web版とDiscordの標準がV9に切り替わった。APIはなし。","入力中のライブプレビュー、4Kアップスケーラー、--thinkingモードを追加。","Omni Referenceや--nijiなど一部機能は未対応で、編集はV8.2のまま。"],"u":"https://aiweekly.co/alerts/midjourney-ships-v9-as-default-with-live-previews-4k-upscaler-thinking-mode-and","src":"AI Weekly","d":"12月9日"},
+{"g":"画像生成","t":"Ideogram 4.6 Dev、手元のPCで動く画像モデル","s":["93億パラメータのオープンウェイト画像モデル。文字入れと一文での編集に対応。","軽量版なら24GBのGPUで動かせる。","年商100万ドル未満の事業なら商用利用は無料。"],"u":"https://www.buildfastwithai.com/blogs/ai-news-this-week-december-13-2026","src":"Build Fast with AI","d":"12月9日"},
+{"g":"音楽・音声","t":"Google、Lyria RealTime APIを本日12月15日に終了","s":["開発者向けのリアルタイム音楽生成APIが今日で使えなくなる。","代わりはLyria 3.5などの通常の音楽生成で、リアルタイムの後継はまだない。","Lyria 3.5自体は終了対象に入っていない。"],"u":"https://pulseaugur.com/cluster/405333-google-to-shut-down-lyria-realtime-music-generation-api-on-dec-15-2026","src":"PulseAugur","d":"12月15日"},
+{"g":"音楽・音声","t":"ElevenLabs、声を失った音楽家7人のAI歌声アルバム","s":["声を失った、または持たなかった音楽家7人による「Impact Album Vol.1」を公開。","新モデルEleven v4で、話すのと同じ表現力で歌えるとしている。","過去の録音からの声のクローンや、Voice Designで作った新しい声を使用。ElevenMusicで聴ける。"],"u":"https://elevenlabs.io/ja/blog/impact-album","src":"ElevenLabs 公式ブログ","d":"12月11日"},
+{"g":"音楽・音声","t":"ACE Music V1 Flash、8GBのGPUで歌入り曲を生成","s":["テキストから最大10分の歌入り曲を作るオープンモデル。30言語の歌声に対応。","8GBのGPUで動き、Mac（Apple silicon）にも対応。","重みはHugging Faceで公開。商用利用は専用ライセンスの確認が必要。"],"u":"https://ai-tldr.dev/releases/ace-music-v1-flash/","src":"AI TL;DR","d":"12月11日"},
+{"g":"音楽・音声","t":"Google、文字起こしモデルGemini Transcribe 1を公開","s":["録音済み音声向けのTranscribe 1は93言語、最大8時間に対応。","リアルタイム向けのTranscribe Live 1は88言語に対応。","動画の字幕づくりやインタビューの書き起こしに使える。"],"u":"https://www.buildfastwithai.com/blogs/ai-news-this-week-december-13-2026","src":"Build Fast with AI","d":"12月7日"},
+{"g":"AIモデル","t":"OpenAI、GPT-6.3 Astraを公開","s":["API料金はGPT-6.2 Astraと同じ（100万トークンあたり入力8ドル・出力40ドル）。","最大24時間ひとつの課題に取り組み続けるモードをCodexとAPIに追加。","動画や音声を直接理解する力も強化されたとされる。"],"u":"https://www.buildfastwithai.com/blogs/ai-news-this-week-december-13-2026","src":"Build Fast with AI","d":"12月11日"},
+{"g":"動画","t":"今週のAIニュース総まとめ（GPT-6.3、HappyWan、Nano Banana 3、Vidu S3、ACE Music）","s":["今週の主な発表をまとめて紹介する英語のニュース動画。","動画生成のHappyWanやVidu S3、音楽のACE Musicも扱っている。","忙しい日はこれ1本で今週の流れをつかめる。"],"u":"https://www.youtube.com/watch?v=8lfNEwiC9z0","src":"YouTube","d":"今週","v":1,"y":"8lfNEwiC9z0"},
+{"g":"動画","t":"Nano Banana 3 Review: Is it GOOD?","s":["Nano Banana 3を実際に試して評価するレビュー動画。","新しい物体単位の編集や透過背景の出来を確認できる。","Nanobananaで作っている人は仕上がりの比較に。"],"u":"https://www.youtube.com/watch?v=xJIUnXYnaWc","src":"YouTube","d":"今週","v":1,"y":"xJIUnXYnaWc"},
+{"g":"動画","t":"I Tested Nano Banana 3 so You Don't Have to...","s":["Nano Banana 3を色々なプロンプトで試した検証動画。","得意なこと・苦手なことを短時間で把握できる。","使う前にざっと見るのに向いている。"],"u":"https://www.youtube.com/watch?v=bat0F9j2m0A","src":"YouTube","d":"今週","v":1,"y":"bat0F9j2m0A"}
+]}
+</script>
+<script>
+{
+const data=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\//.test(u)?u:'#';
+const genres=['すべて',...new Set(data.items.map(i=>i.g))];
+let cur='すべて';
+try{const h=decodeURIComponent(location.hash.slice(1));if(genres.includes(h))cur=h}catch(e){}
+const nav=document.getElementById('nav'),list=document.getElementById('list');
+document.getElementById('date').textContent=data.date;
+function render(){
+nav.innerHTML=genres.map(g=>`<button type="button" data-g="${esc(g)}" aria-pressed="${g===cur}">${esc(g)}</button>`).join('');
+const items=data.items.filter(i=>cur==='すべて'||i.g===cur);
+list.innerHTML=items.map(i=>`<article>
+<div class="meta"><span class="tag">${esc(i.g)}</span>${i.v?'<span class="vid">▶ 動画</span>':''}<span>${esc(i.d)}</span></div>
+<h2><a href="${esc(safe(i.u))}" target="_blank" rel="noopener">${esc(i.t)}</a></h2>
+${i.y&&/^[\w-]{11}$/.test(i.y)?`<button type="button" class="play" data-y="${i.y}" aria-label="ここで再生" style="background-image:url(https://i.ytimg.com/vi/${i.y}/hqdefault.jpg)"><span>&#9654;&#xFE0E;</span></button>`:''}<ul>${i.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<div class="src"><a href="${esc(safe(i.u))}" target="_blank" rel="noopener">${i.v?'YouTubeアプリで開く':'元記事を読む'}（${esc(i.src)}）</a></div>
+</article>`).join('');
+}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;render();});
+list.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;const f=document.createElement('iframe');f.className='frame';f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.y+'?autoplay=1&playsinline=1&rel=0';f.title='YouTube動画';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f);});
+render();
+}
+</script>
+</body>
+</html>
